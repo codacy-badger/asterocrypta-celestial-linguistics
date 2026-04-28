@@ -196,10 +196,10 @@ For new contributors:
 
 ## Support and Community
 
-- Report bugs using the bug_report.yml template
-- Request design changes using design_request.yml
-- Follow the CODE_OF_CONDUCT.md for community interactions
-- Review SECURITY_NOTES.md for security disclosure procedures
+- Report bugs through the repository's standard support channel (TODO: add `.github/ISSUE_TEMPLATE/bug_report.yml`).
+- Request design changes through the repository's standard support channel (TODO: add `.github/ISSUE_TEMPLATE/design_request.yml`).
+- Follow the project's community-interaction guidelines (TODO: add `CODE_OF_CONDUCT.md`).
+- Use the project's security disclosure process once documented (TODO: add `SECURITY_NOTES.md`).
 
 ## Additional Resources
 
