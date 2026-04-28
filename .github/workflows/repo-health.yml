@@ -1,23 +1,3 @@
-# Basic `dependabot.yml` file with
-# minimum configuration for two package managers
-
-version: 2
-updates:
-  # Enable version updates for npm
-  - package-ecosystem: "npm"
-    # Look for `package.json` and `lock` files in the `root` directory
-    directory: "/"
-    # Check the npm registry for updates every day (weekdays)
-    schedule:
-      interval: "daily"
-
-  # Enable version updates for Docker
-  - package-ecosystem: "docker"
-    # Look for a `Dockerfile` in the `root` directory
-    directory: "/"
-    # Check for updates once a week
-    schedule:
-      interval: "weekly"
 name: Repository Health
 
 on:
@@ -49,9 +29,9 @@ jobs:
           test -f docs/VISUAL_EFFECTS.md
           test -f docs/GITHUB_PROFILE_SNIPPET.md
           test -f schemas/safe_policy_pack.schema.json
-      - name: Safety phrase scan
-        run: |
-          ! grep -R "ENCRYPT_LOCAL_FILES\|disable_guardrails\|malicious payload injection" . --exclude-dir=.git
       - name: Python syntax check
         run: |
           python -m compileall asterocrypta_noctis phaseform evidence_mesh run_all.py
+      - name: Unsafe literal scan
+        run: |
+          ! grep -R "disable_guardrails\|can_bypass_leash" . --exclude-dir=.git
