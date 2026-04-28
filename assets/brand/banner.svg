@@ -1,0 +1,13 @@
+<svg width="1600" height="520" viewBox="0 0 1600 520" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<title id="title">Asterocrypta Celestial Linguistics repository banner</title>
+<desc id="desc">Cosmic repository banner with celestial rings, glyph traces, and Asterocrypta wordmark.</desc>
+<defs><radialGradient id="bg" cx="72%" cy="28%" r="78%"><stop offset="0%" stop-color="#312E81"/><stop offset="42%" stop-color="#111827"/><stop offset="100%" stop-color="#020617"/></radialGradient><linearGradient id="line" x1="0" y1="0" x2="1600" y2="520"><stop stop-color="#22D3EE"/><stop offset="0.5" stop-color="#FDE68A"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1600" height="520" fill="url(#bg)"/>
+<g opacity=".18"><path d="M0 430C326 300 618 507 916 318C1187 146 1380 202 1600 92" stroke="#E0F2FE" stroke-width="2"/><path d="M0 351C336 211 612 396 927 225C1164 96 1389 130 1600 32" stroke="#C4B5FD" stroke-width="2"/><path d="M0 487C395 346 604 472 1010 380C1268 321 1430 357 1600 260" stroke="#67E8F9" stroke-width="2"/></g>
+<g transform="translate(104 98)"><circle cx="160" cy="160" r="126" fill="#020617" stroke="url(#line)" stroke-width="10" filter="url(#glow)"/><ellipse cx="160" cy="160" rx="172" ry="54" transform="rotate(-22 160 160)" stroke="url(#line)" stroke-width="8"/><ellipse cx="160" cy="160" rx="146" ry="42" transform="rotate(31 160 160)" stroke="url(#line)" stroke-width="5" opacity=".62"/><path d="M72 240L160 62L248 240H212L194 202H126L108 240H72ZM139 172H181L160 122L139 172Z" fill="url(#line)" filter="url(#glow)"/></g>
+<text x="410" y="190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="70" font-weight="800" fill="#F8FAFC">Asterocrypta</text>
+<text x="414" y="262" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="42" font-weight="650" fill="#A5F3FC">Celestial Linguistics</text>
+<text x="416" y="326" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" fill="#CBD5E1">Explainable conlang design · auditable policy packs · visual repository system</text>
+<text x="416" y="392" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24" fill="#FDE68A">◉∴⟨90°:NE⟩  ✦˚⟨315°:FL⟩  ⊘:⟨180°:VE⟩  ◇·⟨45°:MA⟩</text>
+<g fill="#FDE68A" filter="url(#glow)"><circle cx="1434" cy="102" r="8"/><circle cx="1300" cy="410" r="6"/><circle cx="1164" cy="88" r="5"/><circle cx="1510" cy="308" r="4"/></g>
+</svg>
