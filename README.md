@@ -94,7 +94,7 @@ Primary files:
 
 ## Safety boundary
 
-This project does **not** implement covert payload hiding, bypass toggles, destructive local-file actions, hidden exfiltration, anti-analysis systems, or unsupported “impossible to decode” claims.
+This project does **not** implement malicious payload injection, bypass toggles, destructive local-file actions, hidden exfiltration, anti-analysis systems, or unsupported "impossible to decode" claims.
 
 Asterocrypta is mysterious in presentation and clear in implementation.
 
