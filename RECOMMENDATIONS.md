@@ -203,7 +203,8 @@ For new contributors:
 
 ## Additional Resources
 
-- PhaseForm encryption uses Ed25519 signatures and AES-GCM
-- Key derivation uses scrypt with appropriate work factors
-- Evidence Mesh uses SQLite for local provenance storage
-- Visual effects use SVG and JavaScript for glyph animations
+Planned architecture references and implementation ideas:
+- PhaseForm encryption is planned to use Ed25519 signatures and AES-GCM
+- Key derivation is planned to use scrypt with appropriate work factors
+- Evidence Mesh is planned to use SQLite for local provenance storage
+- Visual effects are expected to use SVG and JavaScript for glyph animations
