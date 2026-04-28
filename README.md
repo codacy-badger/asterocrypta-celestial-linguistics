@@ -102,6 +102,8 @@ Asterocrypta is mysterious in presentation and clear in implementation.
 
 `conlang` `visual-effects` `github-readme` `svg` `branding` `policy-packs` `audit-logging` `celestial-ui` `research-tooling`
 
-## Recommendations
+## Documentation
 
-This repository is deployed as a small GitHub Pages site (Jekyll). Recommendations shown on the homepage live in `_data/recommendations.yml`.
+| Document | Description |
+|----------|-------------|
+| [Recommendations](docs/RECOMMENDATIONS.md) | Curated tool, library, and best-practice recommendations for conlang design, visual effects, and policy-pack tooling |
