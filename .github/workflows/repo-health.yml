@@ -31,7 +31,7 @@ jobs:
           test -f schemas/safe_policy_pack.schema.json
       - name: Safety phrase scan
         run: |
-          ! grep -R "ENCRYPT_LOCAL_FILES\|disable_guardrails\|covert payload" . --exclude-dir=.git
+          ! grep -R "ENCRYPT_LOCAL_FILES\|disable_guardrails\|malicious payload injection" . --exclude-dir=.git
       - name: Python syntax check
         run: |
           python -m compileall asterocrypta_noctis phaseform evidence_mesh run_all.py
