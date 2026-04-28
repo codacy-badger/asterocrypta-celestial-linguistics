@@ -12,7 +12,7 @@ Contributions are welcome when they support the safe project scope:
 
 ## Not accepted
 
-Pull requests adding covert payload hiding, safety-bypass toggles, destructive local-file actions, hidden exfiltration, or unsupported security claims will be closed.
+Pull requests adding malicious payload injection, safety-bypass toggles, destructive local-file actions, hidden exfiltration, or unsupported security claims will be closed.
 
 ## Development
 
