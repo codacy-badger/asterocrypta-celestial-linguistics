@@ -1,0 +1,9 @@
+- title: Read the celestial conlang design notes
+  url: https://github.com/GoodshytGroup/asterocrypta-celestial-linguistics
+  reason: Start with the repository overview and topics to understand scope and terminology.
+- title: Explore GitHub Pages + Jekyll basics
+  url: https://pages.github.com/
+  reason: This repo deploys via Jekyll; understanding Pages constraints helps keep changes compatible.
+- title: Draft an auditable policy-pack checklist
+  reason: Define what “auditable” means (inputs, outputs, and logging) before implementing tooling.
+
