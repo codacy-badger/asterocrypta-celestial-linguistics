@@ -18,9 +18,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install yq
-        uses: mikefarah/yq@v4.53.2
-
       - name: Check required brand and documentation files
         shell: bash
         run: |
@@ -36,14 +33,10 @@ jobs:
           test -f docs/VISUAL_EFFECTS.md
           test -f schemas/safe_policy_pack.schema.json
 
-      - name: Validate workflow YAML
-        shell: bash
-        run: |
-          set -euo pipefail
-          for file in .github/workflows/*.yml .github/workflows/*.yaml; do
-            [ -e "$file" ] || continue
-            yq eval '.' "$file" >/dev/null
-          done
+      - name: Validate workflow YAML with yq
+        uses: mikefarah/yq@v4.53.2
+        with:
+          cmd: yq eval '.' .github/workflows/*.yml
 
       - name: Check Python syntax
         shell: bash
