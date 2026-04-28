@@ -1,0 +1,24 @@
+# Asterocrypta Celestial Linguistics
+
+> Explainable celestial conlang design, branded visual effects, and auditable policy-pack tooling.
+
+This repository contains a safe research prototype with:
+
+- branded SVG assets in `assets/brand/`
+- visual-only UI effects in `assets/effects/`
+- project documentation in `docs/`
+- safe policy pack schema in `schemas/safe_policy_pack.schema.json`
+- Python modules for symbolic rendering, safe policy packs, and local evidence records
+
+Important safety boundary:
+
+This project does not implement stealth control channels, destructive local-file actions, safety-bypass toggles, hidden exfiltration, or unsupported impossible-to-decode claims.
+
+Recommended entry points:
+
+- `README.md`
+- `docs/WIKI_HOME.md`
+- `docs/BRAND_GUIDE.md`
+- `docs/VISUAL_EFFECTS.md`
+- `SECURITY_NOTES.md`
+- `run_all.py`
