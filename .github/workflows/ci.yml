@@ -1,0 +1,53 @@
+name: CI / Repository Health
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    name: Validate repository health
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check required brand and documentation files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f README.md
+          test -f SECURITY_NOTES.md
+          test -f CONTRIBUTING.md
+          test -f CODE_OF_CONDUCT.md
+          test -f assets/brand/logo.svg
+          test -f assets/brand/banner.svg
+          test -f assets/brand/social-card.svg
+          test -f docs/BRAND_GUIDE.md
+          test -f docs/VISUAL_EFFECTS.md
+          test -f schemas/safe_policy_pack.schema.json
+
+      - name: Validate workflow YAML with yq
+        uses: mikefarah/yq@v4.53.2
+        with:
+          cmd: yq eval '.' .github/workflows/*.yml
+
+      - name: Check Python syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m compileall .
+
+      - name: Safety boundary scan
+        shell: bash
+        run: |
+          set -euo pipefail
+          ! grep -R "can_bypass_leash\|ENCRYPT_LOCAL_FILES\|disable_guardrails\|hidden exfiltration" . \
+            --exclude-dir=.git \
+            --exclude='GITHUB_ACTIONS_ENHANCEMENT.md'
