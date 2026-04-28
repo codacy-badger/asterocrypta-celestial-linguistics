@@ -1,0 +1,27 @@
+name: Design request
+description: Request a visual, documentation, or conlang-design enhancement.
+title: "[Design]: "
+labels: ["design"]
+body:
+  - type: textarea
+    id: concept
+    attributes:
+      label: Concept
+      description: What should be designed?
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Optional inspiration, screenshots, or links.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Brand asset
+        - Visual effect
+        - Conlang system
+        - Documentation
+        - Policy tooling

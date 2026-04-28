@@ -1,0 +1,9 @@
+<svg width="1200" height="220" viewBox="0 0 1200 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<title id="title">Asterocrypta Celestial Linguistics wordmark</title>
+<desc id="desc">Gradient wordmark for Asterocrypta Celestial Linguistics.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1200" y2="220"><stop stop-color="#22D3EE"/><stop offset=".5" stop-color="#FDE68A"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+<rect width="1200" height="220" rx="32" fill="#020617"/>
+<text x="56" y="102" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="72" font-weight="850" fill="url(#g)">Asterocrypta</text>
+<text x="60" y="158" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="34" font-weight="650" fill="#A5F3FC">Celestial Linguistics</text>
+<text x="760" y="126" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="28" fill="#FDE68A">NEXUS / FLARE / VEIL</text>
+</svg>

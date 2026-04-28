@@ -1,0 +1,13 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<title id="title">Asterocrypta Celestial Linguistics social card</title>
+<desc id="desc">Social preview card for the Asterocrypta Celestial Linguistics repository.</desc>
+<defs><radialGradient id="bg" cx="60%" cy="30%" r="80%"><stop offset="0%" stop-color="#4C1D95"/><stop offset="45%" stop-color="#111827"/><stop offset="100%" stop-color="#020617"/></radialGradient><linearGradient id="g" x1="140" y1="100" x2="1100" y2="560"><stop stop-color="#22D3EE"/><stop offset=".5" stop-color="#FDE68A"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1280" height="640" rx="42" fill="url(#bg)"/>
+<circle cx="280" cy="320" r="170" fill="#020617" stroke="url(#g)" stroke-width="12" filter="url(#glow)"/>
+<ellipse cx="280" cy="320" rx="230" ry="74" transform="rotate(-23 280 320)" stroke="url(#g)" stroke-width="9"/>
+<path d="M164 432L280 196L396 432H349L326 383H235L211 432H164ZM252 344H308L280 278L252 344Z" fill="url(#g)" filter="url(#glow)"/>
+<text x="520" y="250" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="72" font-weight="850" fill="#F8FAFC">Asterocrypta</text>
+<text x="524" y="326" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="42" font-weight="650" fill="#A5F3FC">Celestial Linguistics</text>
+<text x="526" y="390" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" fill="#CBD5E1">A branded repository kit for celestial UI, symbolic language, and safe policy tooling.</text>
+<text x="526" y="466" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="25" fill="#FDE68A">◉∴ ✦˚ ⊘: ◇·  // visible glyphs, auditable systems</text>
+</svg>
