@@ -12,7 +12,7 @@ Describe the change.
 
 ## Safety checklist
 
-- [ ] No covert payload hiding
+- [ ] No malicious payload injection
 - [ ] No safety-control bypass capability
 - [ ] No destructive local-file response logic
 - [ ] No unsupported quantum-proof or impossible-to-decode claims
