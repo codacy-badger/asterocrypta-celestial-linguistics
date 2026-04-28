@@ -1,0 +1,18 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<title id="title">Asterocrypta Celestial Linguistics logo</title>
+<desc id="desc">Celestial orbit logo with luminous A monogram and glyph nodes.</desc>
+<defs>
+  <radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0%" stop-color="#1E1B4B"/><stop offset="50%" stop-color="#0F172A"/><stop offset="100%" stop-color="#020617"/></radialGradient>
+  <linearGradient id="g" x1="170" y1="150" x2="860" y2="870"><stop stop-color="#22D3EE"/><stop offset="0.5" stop-color="#FDE68A"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1024" height="1024" rx="230" fill="url(#bg)"/>
+<g opacity="0.24" stroke-width="2"><circle cx="512" cy="512" r="410" stroke="#E0F2FE"/><circle cx="512" cy="512" r="330" stroke="#C4B5FD"/><circle cx="512" cy="512" r="250" stroke="#67E8F9"/></g>
+<ellipse cx="512" cy="512" rx="402" ry="142" transform="rotate(-22 512 512)" stroke="url(#g)" stroke-width="18" opacity="0.9" filter="url(#glow)"/>
+<ellipse cx="512" cy="512" rx="350" ry="110" transform="rotate(31 512 512)" stroke="url(#g)" stroke-width="10" opacity="0.54"/>
+<circle cx="512" cy="512" r="184" fill="#020617" stroke="url(#g)" stroke-width="16" filter="url(#glow)"/>
+<path d="M334 663L512 302L690 663H617L581 584H443L407 663H334ZM469 523H555L512 425L469 523Z" fill="url(#g)" filter="url(#glow)"/>
+<path d="M358 721C454 776 574 776 666 716" stroke="#F8FAFC" stroke-width="14" stroke-linecap="round" opacity="0.88"/>
+<path d="M664 303C568 248 448 248 356 308" stroke="#F8FAFC" stroke-width="14" stroke-linecap="round" opacity="0.88"/>
+<g fill="#FDE68A" filter="url(#glow)"><circle cx="232" cy="456" r="15"/><circle cx="793" cy="587" r="13"/><circle cx="702" cy="276" r="10"/><circle cx="326" cy="772" r="9"/></g>
+</svg>

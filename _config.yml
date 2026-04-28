@@ -1,0 +1,6 @@
+title: Asterocrypta Celestial Linguistics
+description: Explainable celestial conlang design, branded visual effects, and auditable policy-pack tooling.
+
+# Keep the site intentionally simple; GitHub Pages Actions provides the dependencies.
+theme: minima
+

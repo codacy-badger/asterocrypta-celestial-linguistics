@@ -1,0 +1,18 @@
+{
+  "name": "Asterocrypta Celestial Linguistics",
+  "slug": "asterocrypta-celestial-linguistics",
+  "tagline": "Explainable celestial conlang design + auditable policy-pack tooling.",
+  "colors": {
+    "void": "#080B16",
+    "eclipse": "#111827",
+    "nebula": "#8B5CF6",
+    "aurora": "#22D3EE",
+    "star": "#FDE68A",
+    "glyph": "#F8FAFC"
+  },
+  "fonts": {
+    "display": "Inter, Segoe UI, Arial, sans-serif",
+    "mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+  },
+  "safety_positioning": "Mysterious in presentation. Clear in implementation."
+}

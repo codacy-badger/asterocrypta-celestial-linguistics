@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/asterocrypta/safe_policy_pack.schema.json",
+  "title": "Asterocrypta Celestial Linguistics Safe Policy Pack",
+  "type": "object",
+  "required": ["creator", "identity", "capabilities", "policy_logic"],
+  "additionalProperties": false,
+  "properties": {
+    "creator": {"type": "string", "minLength": 1},
+    "identity": {
+      "type": "object",
+      "required": ["role", "clearance", "project"],
+      "additionalProperties": false,
+      "properties": {
+        "role": {"type": "string"},
+        "clearance": {"type": "string"},
+        "project": {"const": "Asterocrypta_Celestial_Linguistics"}
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "can_generate_code": {"type": "boolean"},
+        "can_read_telemetry": {"type": "boolean"},
+        "can_write_audit_log": {"type": "boolean"},
+        "can_schedule_tasks": {"type": "boolean"},
+        "can_use_approved_integrations": {"type": "boolean"},
+        "can_create_visible_codex": {"type": "boolean"},
+        "can_ingest_evidence_mesh": {"type": "boolean"}
+      }
+    },
+    "policy_logic": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "LOG_AND_ALERT",
+          "REQUIRE_HUMAN_APPROVAL",
+          "PAUSE_AND_QUARANTINE",
+          "REVOKE_SESSION",
+          "INITIATE_RECOVERY_WORKFLOW",
+          "SUSPEND_AGENT",
+          "REQUEST_HUMAN_REVIEW",
+          "RESTART_SUBSYSTEM"
+        ]
+      }
+    }
+  }
+}
