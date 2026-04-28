@@ -188,11 +188,11 @@ Audit/Query/Governance
 
 For new contributors:
 
-1. Read the CONTRIBUTING.md guidelines
-2. Review existing policy pack schemas in `/schemas/`
-3. Experiment with the visual effects demo
-4. Study the Asterocrypta Noctis glyph system
-5. Run the demo with: `python run_all.py --passphrase "your-passphrase" --reset`
+1. Review the documentation currently available in this repository first.
+2. If a future `CONTRIBUTING.md` guide or `/schemas/` directory is added, use those as the canonical onboarding references.
+3. Experiment with any visual effects examples that are present in the repo.
+4. Study the Asterocrypta Noctis glyph system described in the existing docs.
+5. Note: the example command `python run_all.py --passphrase "your-passphrase" --reset` refers to planned/demo tooling and should not be treated as a required setup step unless `run_all.py` is added to this repository.
 
 ## Support and Community
 
