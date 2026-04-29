@@ -48,8 +48,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Scan executable/config files, including workflow files under .github.
-          # Patterns are built from parts so this file does not match itself.
+          # Scan only executable/config-style files by extension: source files,
+          # JSON, and workflow/config YAML under .github; intentionally exclude
+          # docs such as *.md so the safety boundary stays limited to files that
+          # can affect execution or configuration. Patterns are built from parts
+          # so this file does not match itself.
           p1='disable_gua'; p1="${p1}rdrails"
           p2='can_byp'; p2="${p2}ass_leash"
           p3='ENCRYPT_LO'; p3="${p3}CAL_FILES"
