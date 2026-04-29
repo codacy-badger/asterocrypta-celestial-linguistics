@@ -34,4 +34,6 @@ jobs:
           python -m compileall asterocrypta_noctis phaseform evidence_mesh run_all.py
       - name: Unsafe literal scan
         run: |
-          ! grep -R "disable_guardrails\|can_bypass_leash" . --exclude-dir=.git --exclude-dir=.github
+          p1='disable_gua'; p1="${p1}rdrails"
+          p2='can_byp'; p2="${p2}ass_leash"
+          ! grep -RE "${p1}|${p2}" . --exclude-dir=.git

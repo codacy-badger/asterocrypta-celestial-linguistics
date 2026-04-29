@@ -1,0 +1,35 @@
+name: Release Brand Kit
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Package and publish release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Create release archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          zip -r dist/asterocrypta-brand-kit.zip assets/brand docs/BRAND_GUIDE.md docs/VISUAL_EFFECTS.md README.md SECURITY_NOTES.md
+          zip -r dist/asterocrypta-repository-kit.zip . \
+            -x '.git/*' '.github/workflows/release.yml'
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v3.0.0
+        with:
+          generate_release_notes: true
+          files: |
+            dist/asterocrypta-brand-kit.zip
+            dist/asterocrypta-repository-kit.zip

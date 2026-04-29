@@ -1,0 +1,53 @@
+name: Generate llms.txt
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 10 * * 1'
+
+permissions:
+  contents: write
+
+jobs:
+  llms:
+    name: Generate AI-readable project context
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Generate llms.txt
+        uses: demodrive-ai/llms-txt-action@v1.0.2
+        continue-on-error: true
+
+      - name: Fallback llms.txt if action did not generate one
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f llms.txt ]; then
+            cat > llms.txt <<'EOF'
+          # Asterocrypta Celestial Linguistics
+
+          Asterocrypta Celestial Linguistics is an explainable celestial conlang, branded visual-effects kit, and auditable policy-pack prototype.
+
+          ## Safety boundary
+
+          This project does not implement hidden payloads, safety bypasses, destructive file actions, exfiltration, anti-analysis, or unsupported impossible-to-decode claims.
+
+          ## Key docs
+
+          - README.md
+          - SECURITY_NOTES.md
+          - docs/BRAND_GUIDE.md
+          - docs/VISUAL_EFFECTS.md
+          - docs/EXPLAINABLE_CONLANG_DESIGN.md
+          - schemas/safe_policy_pack.schema.json
+          EOF
+          fi
+
+      - name: Commit llms.txt
+        uses: EndBug/add-and-commit@v10.0.0
+        with:
+          add: 'llms.txt'
+          message: 'Update llms.txt'
+          default_author: github_actions

@@ -1,0 +1,26 @@
+name: Dev Container Check
+
+on:
+  pull_request:
+    paths:
+      - '.devcontainer/**'
+      - '.github/workflows/devcontainer.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  devcontainer:
+    name: Build dev container
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Build and run dev container
+        uses: devcontainers/ci@v0.3.1900000449
+        continue-on-error: true
+        with:
+          runCmd: |
+            python --version

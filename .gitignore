@@ -1,4 +1,7 @@
 /_site/
 /vendor/
 /.bundle/
+__pycache__/
+*.pyc
+*.pyo
 
