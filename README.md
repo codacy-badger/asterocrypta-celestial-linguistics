@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/brand/banner.svg" alt="Asterocrypta Celestial Linguistics banner" width="100%" />
+  <img src="https://github.com/user-attachments/assets/af28a80d-929c-4162-802e-61773e363a87" alt="Asterocrypta Celestial Linguistics banner" width="100%" />
 </p>
 
 <p align="center">
@@ -80,7 +80,13 @@ assets/effects/demo.html
 ## Brand assets
 
 <p align="center">
-  <img src="./assets/brand/logo.svg" alt="Asterocrypta logo" width="220" />
+  <img src="https://github.com/user-attachments/assets/60bca694-9bf0-4ed3-8e1b-3cf3b71c46a2" alt="Asterocrypta Ethical Orbit logo" width="300" />
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/bd5e9717-6341-4929-a6a7-709221b2a7bb" alt="Semantic Nebula" width="300" />
+  &nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/fca385d7-e204-4062-86ec-782e95db1a4d" alt="Celestial Grammar" width="300" />
 </p>
 
 Primary files:
