@@ -30,6 +30,7 @@ jobs:
         uses: softprops/action-gh-release@v3.0.0
         with:
           generate_release_notes: true
+          draft: true
           files: |
             dist/asterocrypta-brand-kit.zip
             dist/asterocrypta-repository-kit.zip
