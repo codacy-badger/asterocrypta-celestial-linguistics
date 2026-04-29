@@ -131,4 +131,4 @@ For detailed setup instructions and usage examples, refer to the documentation i
 
 ## License
 
-MIT License - See [LICENSE](LICENSE) for details.
+MIT License - See [LICENSE](LICENSE) for details. 
