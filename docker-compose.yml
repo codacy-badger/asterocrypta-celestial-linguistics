@@ -1,0 +1,74 @@
+version: '3.9'
+
+# Example Compose stack for PhaseForm signer/watcher/editor and a Vault
+# development server.  Adjust images, volumes and security settings as
+# needed for your environment.  Secrets (Vault token, keyring data) are
+# not committed to this file – place them in a secrets management
+# system or mount them at runtime.
+
+services:
+  vault:
+    image: hashicorp/vault:1.15
+    container_name: phaseform_vault
+    environment:
+      VAULT_DEV_ROOT_TOKEN_ID: root
+      VAULT_DEV_LISTEN_ADDRESS: "0.0.0.0:8200"
+    ports:
+      - "8200:8200"
+    volumes:
+      - vault_data:/vault/file
+    command: vault server -dev -dev-root-token-id=root
+
+  signer:
+    build:
+      context: .
+      dockerfile: Dockerfile.signer
+    container_name: phaseform_signer
+    environment:
+      VAULT_ADDR: http://vault:8200
+      VAULT_SERVICE_NAME: phaseform/vault
+      VAULT_TOKEN_USER: token
+      VAULT_KEY_NAME: phaseform-signing-key
+      VAULT_MOUNT_POINT: transit
+    depends_on:
+      - vault
+    ports:
+      - "8000:8000"
+    volumes:
+      - signer_state:/state
+
+  watcher:
+    build:
+      context: .
+      dockerfile: Dockerfile.watcher
+    container_name: phaseform_watcher
+    environment:
+      WATCH_DIR: /vault
+      PUBLIC_KEY_FILE: /config/public_key.json
+      ALLOWLIST_FILE: /config/allowlist.json
+      SEEN_FILE: /state/seen_packs.json
+    volumes:
+      - vault_data:/vault:ro
+      - watcher_config:/config:ro
+      - watcher_state:/state:rw
+    depends_on:
+      - signer
+
+  editor:
+    build:
+      context: .
+      dockerfile: Dockerfile.editor
+    container_name: phaseform_editor
+    environment:
+      SIGNER_URL: http://signer:8000
+      VAULT_DIR: /vault
+    volumes:
+      - vault_data:/vault:rw
+    depends_on:
+      - signer
+
+volumes:
+  vault_data:
+  signer_state:
+  watcher_state:
+  watcher_config:
