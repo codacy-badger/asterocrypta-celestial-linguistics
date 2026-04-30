@@ -1,5 +1,6 @@
 <p align="center">
-  <img src="./assets/brand/banner.svg" alt="Asterocrypta Celestial Linguistics banner" width="100%" />
+  <<img width="2172" height="724" alt="image" src="https://github.com/user-attachments/assets/b33711ed-d22c-4e25-9aac-c7ee7c973958" />
+>
 </p>
 
 <p align="center">
@@ -9,6 +10,8 @@
 </p>
 
 # Asterocrypta Celestial Linguistics
+
+[![Codacy Badge](https://api.codacy.com/project/badge/Grade/f0ddd453b6654c2f9d187e3a6e9c9348)](https://app.codacy.com/gh/GoodshytGroup/asterocrypta-celestial-linguistics?utm_source=github.com&utm_medium=referral&utm_content=GoodshytGroup/asterocrypta-celestial-linguistics&utm_campaign=Badge_Grade)
 
 **Explainable celestial conlang design, branded visual effects, and auditable policy-pack tooling.**
 
@@ -34,14 +37,9 @@ clear, reviewable security layer
 ## Directory map
 
 ```text
-assets/
-  brand/
-    logo.svg
-    logo-mark.svg
-    banner.svg
-    social-card.svg
-    wordmark.svg
-    brand.json
+
+ <img width="1254" height="1254" alt="image" src="https://github.com/user-attachments/assets/8ebd9293-af19-43e5-9a27-c2ae179dae6c" />
+
   effects/
     asterocrypta.css
     glyph-orbit.js
@@ -80,7 +78,8 @@ assets/effects/demo.html
 ## Brand assets
 
 <p align="center">
-  <img src="./assets/brand/logo.svg" alt="Asterocrypta logo" width="220" />
+  <<img width="1254" height="1254" alt="image" src="https://github.com/user-attachments/assets/1e064864-0018-4b94-b388-d306a0a8c6d4" />
+>
 </p>
 
 Primary files:
@@ -132,3 +131,5 @@ For detailed setup instructions and usage examples, refer to the documentation i
 ## License
 
 MIT License - See [LICENSE](LICENSE) for details.
+<img width="1122" height="1402" alt="image" src="https://github.com/user-attachments/assets/38294463-f498-48c7-8e05-ec847679b41a" />
+
