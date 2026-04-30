@@ -11,6 +11,8 @@
 
 # Asterocrypta Celestial Linguistics
 
+[![Codacy Badge](https://api.codacy.com/project/badge/Grade/f0ddd453b6654c2f9d187e3a6e9c9348)](https://app.codacy.com/gh/GoodshytGroup/asterocrypta-celestial-linguistics?utm_source=github.com&utm_medium=referral&utm_content=GoodshytGroup/asterocrypta-celestial-linguistics&utm_campaign=Badge_Grade)
+
 **Explainable celestial conlang design, branded visual effects, and auditable policy-pack tooling.**
 
 Asterocrypta keeps the mythic interface and the security model separate:
