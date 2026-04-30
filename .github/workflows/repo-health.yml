@@ -9,7 +9,7 @@ jobs:
   health:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v4
       - name: Check required files
         run: |
           test -f README.md
@@ -35,3 +35,4 @@ jobs:
       - name: Unsafe literal scan
         run: |
           ! grep -R "disable_guardrails\|can_bypass_leash" . --exclude-dir=.git --exclude-dir=.github
+          ! grep -R "disable_guardrails\|can_bypass_leash" . --exclude-dir=.git
