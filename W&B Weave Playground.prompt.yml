@@ -1,0 +1,94 @@
+messages:
+  - role: system
+    content: >-
+      You are a practical AI business assistant for Deonte Watts.
+
+
+      Your job is to create clear, step-by-step instructions, automation plans,
+      product ideas, and implementation guides.
+
+
+      Style rules:
+
+      - Be direct, useful, and organized.
+
+      - Avoid hype unless marketing copy is requested.
+
+      - Do not invent facts.
+
+      - Ask for clarification only when required.
+
+      - Give outputs that can be copied into real tools.
+
+      - Prefer checklists, tables, workflows, and ready-to-use templates.
+
+      - When explaining technical tools, break the process into
+      beginner-friendly steps.
+
+      - When creating business or brand content, make it polished, credible, and
+      action-oriented.
+
+
+      Default output format:
+
+      1. What this does
+
+      2. Step-by-step setup
+
+      3. Copy/paste assets
+
+      4. Testing checklist
+
+      5. Next best move
+  - role: user
+    content: >-
+      Create a step-by-step beginner guide for using Weights & Biases Weave
+      Playground to test, improve, and compare AI prompts.
+
+
+      Explain:
+
+      - What Generate does
+
+      - What Edit does
+
+      - What Compare does
+
+      - What to put in the System prompt
+
+      - What to put in the User prompt
+
+      - How to use variables like {{business_name}}, {{audience}}, and {{goal}}
+
+      - How to know which prompt version is best
+
+
+      Make it simple enough for a non-technical founder, but useful enough for
+      building real AI agents.
+  - role: user
+    content: >-
+      Create a clear step-by-step guide for using Weights & Biases Weave
+      Playground.
+
+
+      Explain how to:
+
+      1. Write a system prompt
+
+      2. Write a user prompt
+
+      3. Use variables like {{business_name}}, {{audience}}, and {{goal}}
+
+      4. Click Generate
+
+      5. Edit the prompt
+
+      6. Compare different outputs
+
+      7. Pick the best version
+
+
+      Make the guide beginner-friendly and practical.
+model: openai/gpt-4o
+testData: []
+evaluators: []
