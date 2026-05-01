@@ -1,4 +1,5 @@
 # Code of Conduct
+<img width="1254" height="1254" alt="image" src="https://github.com/user-attachments/assets/82ac42ac-f4f6-491c-8a77-dd6d0b58201b" />
 
 Be direct, respectful, and constructive.
 
