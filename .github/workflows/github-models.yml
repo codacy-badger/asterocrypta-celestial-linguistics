@@ -62,6 +62,7 @@ jobs:
       - name: Run GitHub Models example
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_MODELS_MODEL: ${{ inputs.model }}
         run: |
           python examples/github_models_chat.py "${{ inputs.prompt }}" | tee github-models-output.txt
 
