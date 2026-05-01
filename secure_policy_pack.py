@@ -172,6 +172,7 @@ class AgentSpecCrypto:
                 encryption_algorithm=encryption,
             )
         )
+        os.chmod(self.private_key_path, 0o600)
         return private_key
 
     def public_key_b64(self) -> str:
