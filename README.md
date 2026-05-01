@@ -55,13 +55,113 @@ phaseform/
 evidence_mesh/
 ```
 
-## Quick start
+## Project goals
+
+1. **Explainable celestial conlang design** — Asterocrypta Noctis provides a symbolic glyph system for encoding meaning; every design choice is documented and reviewable.
+2. **Auditable policy-pack tooling** — PhaseForm policy packs use standard cryptography (Ed25519 + AES-GCM); no magic, no black boxes.
+3. **Evidence Mesh provenance** — A local SQLite audit log links every verified pack to its originating events.
+4. **Firecrawl-powered file parsing** — Upload `.html`, `.htm`, `.pdf`, and other documents to extract structured markdown, summaries, or links via the Firecrawl v2 `/parse` endpoint.
+5. **GitHub Models integration** — Repository-native prompt engineering with automated YAML validation and manual smoke-test workflows.
+
+## Architecture overview
+
+```
+                ┌─────────────────────────────────────┐
+                │   Asterocrypta Celestial Linguistics │
+                └──────────────────┬──────────────────┘
+                                   │
+          ┌────────────────────────┼─────────────────────────┐
+          ▼                        ▼                         ▼
+ ┌────────────────┐    ┌──────────────────────┐   ┌──────────────────────┐
+ │  Visual layer  │    │  Policy-pack layer   │   │  Firecrawl / AI layer│
+ │                │    │                      │   │                      │
+ │ • Brand assets │    │ • secure_policy_pack │   │ • /parse endpoint    │
+ │ • CSS effects  │    │ • Ed25519 signing    │   │ • HTML / PDF extract │
+ │ • Glyph SVGs   │    │ • AES-GCM encryption │   │ • GitHub Models chat │
+ └────────────────┘    │ • TTL + replay cache │   │ • Prompt validation  │
+                        └──────────┬───────────┘   └──────────────────────┘
+                                   │
+                        ┌──────────▼───────────┐
+                        │   Evidence Mesh       │
+                        │ (SQLite audit log)    │
+                        └──────────────────────┘
+```
+
+Key components:
+
+| Component | Path | Purpose |
+|---|---|---|
+| Firecrawl CLI | `examples/firecrawl_parse.py` | Upload & parse `.html`/`.pdf` files via Firecrawl v2 |
+| Firecrawl skill | `SKILL.md` | Agent/MCP integration guide for Firecrawl |
+| Policy packs | `secure_policy_pack.py` | Sign, encrypt, verify, and audit policy packs |
+| Approval API | `approval_workflow_api.py` | Minimal HTTP API for human approval records |
+| GitHub Models | `examples/github_models_chat.py` | Chat with the repository assistant via GitHub Models |
+| Prompt validator | `scripts/validate_prompts.py` | CI validator for `.prompt.yml` files |
+| CI workflow | `.github/workflows/` | Repository health, CodeQL, GitHub Models smoke test |
+
+## Setup for new contributors
+
+### Prerequisites
+
+- Python 3.10 or later
+- A [Firecrawl API key](https://www.firecrawl.dev) (free tier available) — needed for file parsing
+- A GitHub personal access token with **Models: read** permission — needed for GitHub Models chat
+
+### Install
 
 ```bash
+# 1. Clone and create a virtual environment
+git clone https://github.com/GoodshytGroup/asterocrypta-celestial-linguistics.git
+cd asterocrypta-celestial-linguistics
 python -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+
+# 2. Install core dependencies
 pip install -r requirements.txt
-python run_all.py --passphrase "change-this-long-passphrase" --reset
+
+# 3. (Optional) Install GitHub Models dependencies
+pip install -r requirements-github-models.txt
+```
+
+### Configure secrets
+
+```bash
+# Firecrawl API key (required for file parsing)
+export FIRECRAWL_API_KEY="fc-YOUR_API_KEY"
+
+# GitHub token (required for GitHub Models chat)
+export GITHUB_TOKEN="ghp_YOUR_TOKEN"
+```
+
+### Try the Firecrawl file parser
+
+```bash
+# Parse an HTML file → prints extracted markdown
+python examples/firecrawl_parse.py assets/effects/demo.html
+
+# Parse a PDF and request a summary as well
+python examples/firecrawl_parse.py report.pdf --format markdown summary
+
+# Write output to a file
+python examples/firecrawl_parse.py page.html --output parsed.md
+```
+
+### Try the GitHub Models assistant
+
+```bash
+python examples/github_models_chat.py "Explain Asterocrypta in one paragraph."
+```
+
+### Validate prompt files
+
+```bash
+python scripts/validate_prompts.py
+```
+
+### Run the policy-pack demo
+
+```bash
+python secure_policy_pack.py --passphrase "change-this-long-passphrase"
 ```
 
 ## Firecrawl
@@ -69,7 +169,8 @@ python run_all.py --passphrase "change-this-long-passphrase" --reset
 This repo includes a ready-to-use `SKILL.md` for Firecrawl (web search/scrape/interact).
 
 - **Skill file**: `SKILL.md`
-- **Install**: `npx -y firecrawl-cli@latest init --all --browser`
+- **File parser**: `examples/firecrawl_parse.py`
+- **Install CLI**: `npx -y firecrawl-cli@latest init --all --browser`
 - **MCP config** (example):
 
 ```json
