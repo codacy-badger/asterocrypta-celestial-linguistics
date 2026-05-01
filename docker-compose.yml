@@ -5,19 +5,29 @@ version: '3.9'
 # needed for your environment.  Secrets (Vault token, keyring data) are
 # not committed to this file – place them in a secrets management
 # system or mount them at runtime.
+# WARNING: The Vault service below runs in dev mode and is intended only
+# for local development. Its host port is bound to 127.0.0.1 to reduce
+# accidental exposure, and its dev root token is generated at runtime
+# unless VAULT_DEV_ROOT_TOKEN_ID is explicitly supplied in the environment.
 
 services:
   vault:
     image: hashicorp/vault:1.15
     container_name: phaseform_vault
     environment:
-      VAULT_DEV_ROOT_TOKEN_ID: root
       VAULT_DEV_LISTEN_ADDRESS: "0.0.0.0:8200"
     ports:
-      - "8200:8200"
+      - "127.0.0.1:8200:8200"
     volumes:
       - vault_data:/vault/file
-    command: vault server -dev -dev-root-token-id=root
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        TOKEN="${VAULT_DEV_ROOT_TOKEN_ID:-$(cat /proc/sys/kernel/random/uuid)}"
+        echo "WARNING: Vault is running in dev mode for local development only."
+        echo "Vault dev root token: ${TOKEN}"
+        exec vault server -dev -dev-listen-address=0.0.0.0:8200 -dev-root-token-id="${TOKEN}"
 
   signer:
     build:
