@@ -209,8 +209,15 @@ parameters, and SDKs:
 
 ## Session-specific auth
 
-Use this API key for this onboarding session:
+Set your Firecrawl API key as an environment variable before running any
+Firecrawl commands. Never commit API keys to source control.
 
 ```dotenv
-FIRECRAWL_API_KEY=fc-55c945b2438a4fb3a3231aaba66989be
+FIRECRAWL_API_KEY=fc-replace-with-your-api-key
+```
+
+Copy `.env.example` to `.env` and fill in your key, or export it in your shell:
+
+```bash
+export FIRECRAWL_API_KEY="fc-replace-with-your-api-key"
 ```

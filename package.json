@@ -1,0 +1,20 @@
+{
+  "name": "asterocrypta-celestial-linguistics",
+  "version": "1.0.0",
+  "description": "Firecrawl MCP integration and repo-intelligence tooling for Asterocrypta Celestial Linguistics",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "firecrawl:intelligence": "node scripts/firecrawl-repo-intelligence.js",
+    "firecrawl:mcp": "npx firecrawl-mcp"
+  },
+  "dependencies": {
+    "firecrawl-mcp": "3.6.0",
+    "@mendable/firecrawl-js": "4.20.1"
+  },
+  "overrides": {
+    "@modelcontextprotocol/sdk": "^1.29.0"
+  }
+}

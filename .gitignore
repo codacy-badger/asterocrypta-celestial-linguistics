@@ -1,2 +1,11 @@
 __pycache__/
 *.pyc
+
+# Environment variables — never commit secrets
+.env
+
+# Node.js
+node_modules/
+
+# Generated reports (created by firecrawl-repo-intelligence.js)
+reports/
