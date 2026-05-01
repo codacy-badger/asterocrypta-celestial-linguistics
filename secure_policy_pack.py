@@ -54,27 +54,27 @@ DISALLOWED_POLICY_ACTIONS = {
 }
 
 
-class Asterocrypta Celestial LinguisticsError(Exception):
+class AsterocryptaCelestialLinguisticsError(Exception):
     """Base exception."""
 
 
-class PolicyValidationError(Asterocrypta Celestial LinguisticsError):
+class PolicyValidationError(AsterocryptaCelestialLinguisticsError):
     """Policy failed semantic validation."""
 
 
-class TrustError(Asterocrypta Celestial LinguisticsError):
+class TrustError(AsterocryptaCelestialLinguisticsError):
     """Public key is not trusted."""
 
 
-class ReplayError(Asterocrypta Celestial LinguisticsError):
+class ReplayError(AsterocryptaCelestialLinguisticsError):
     """Pack was already processed."""
 
 
-class ExpiredPackError(Asterocrypta Celestial LinguisticsError):
+class ExpiredPackError(AsterocryptaCelestialLinguisticsError):
     """Pack is expired or from the future."""
 
 
-class IntegrityError(Asterocrypta Celestial LinguisticsError):
+class IntegrityError(AsterocryptaCelestialLinguisticsError):
     """Hash, signature, or decrypt validation failed."""
 
 
