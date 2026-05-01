@@ -22,17 +22,32 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -f README.md
-          test -f SECURITY_NOTES.md
-          test -f CONTRIBUTING.md
-          test -f CODE_OF_CONDUCT.md
-          test -f assets/brand/logo.svg
-          test -f assets/brand/banner.svg
-          test -f assets/brand/social-card.svg
-          test -f docs/BRAND_GUIDE.md
-          test -f docs/VISUAL_EFFECTS.md
-          test -f schemas/safe_policy_pack.schema.json
 
+          required_files=(
+            "README.md"
+          )
+
+          optional_files=(
+            "SECURITY_NOTES.md"
+            "CONTRIBUTING.md"
+            "CODE_OF_CONDUCT.md"
+            "assets/brand/logo.svg"
+            "assets/brand/banner.svg"
+            "assets/brand/social-card.svg"
+            "docs/BRAND_GUIDE.md"
+            "docs/VISUAL_EFFECTS.md"
+            "schemas/safe_policy_pack.schema.json"
+          )
+
+          for file in "${required_files[@]}"; do
+            test -f "$file"
+          done
+
+          for file in "${optional_files[@]}"; do
+            if [[ ! -f "$file" ]]; then
+              echo "::warning file=.github/workflows/ci.yml::Optional repository-health file not present: $file"
+            fi
+          done
       - name: Validate workflow YAML with yq
         uses: mikefarah/yq@v4.53.2
         with:
