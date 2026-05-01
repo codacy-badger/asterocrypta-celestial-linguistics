@@ -3,7 +3,7 @@
  * firecrawl-repo-intelligence.js
  *
  * Crawls the Asterocrypta Celestial Linguistics repository documentation,
- * analyses repository health, and writes structured reports:
+ * analyzes repository health, and writes structured reports:
  *   - reports/repo-intelligence-report.md   (markdown health report)
  *   - reports/repo-intelligence-report.json (machine-readable data)
  *   - reports/repo-intelligence-checklist.md (actionable checklist)
@@ -148,15 +148,18 @@ function writeReport(filename, content) {
 // ---------------------------------------------------------------------------
 
 /**
- * Analyse scraped markdown content and return structured intelligence.
+ * Analyze scraped markdown content and return structured intelligence.
  */
-function analyseContent(scrapedPages) {
+function analyzeContent(scrapedPages) {
   const combined = scrapedPages.join("\n\n---\n\n").toLowerCase();
 
+  // Build a purpose-detection pattern from the repository name so the script
+  // remains reusable across different repositories.
+  const repoTerms = REPO_NAME.replace(/-/g, "|");
+  const purposePattern = new RegExp(`${repoTerms}|purpose`, "i");
+
   const checks = {
-    hasPurposeDescription: /asterocrypta|celestial|linguistics|purpose/i.test(
-      combined,
-    ),
+    hasPurposeDescription: purposePattern.test(combined),
     hasSetupInstructions:
       /install|setup|getting started|quick start/i.test(combined),
     hasArchitectureNotes: /architecture|component|diagram|flow/i.test(combined),
@@ -415,8 +418,8 @@ async function main() {
   console.log("");
 
   // 3. Analyse content
-  console.log("🧠 Analysing scraped content...");
-  const checks = analyseContent(scrapedPages);
+  console.log("🧠 Analyzing scraped content...");
+  const checks = analyzeContent(scrapedPages);
   const score = computeScore(checks);
   console.log(`  Health score: ${score} / 100`);
   console.log("");
