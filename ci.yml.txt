@@ -51,7 +51,12 @@ jobs:
       - name: Validate workflow YAML with yq
         uses: mikefarah/yq@v4.53.2
         with:
-          cmd: yq eval '.' .github/workflows/*.yml
+          cmd: |
+            if [ -d .github/workflows ] && find .github/workflows -maxdepth 1 -type f -name '*.yml' | grep -q .; then
+              yq eval '.' .github/workflows/*.yml
+            else
+              echo "No workflow YAML files to validate"
+            fi
 
       - name: Check Python syntax
         shell: bash
