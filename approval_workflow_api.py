@@ -65,7 +65,11 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, {"error": "not_found"})
             return
         length = int(self.headers.get("content-length", "0"))
-        body = json.loads(self.rfile.read(length) or b"{}")
+        try:
+            body = json.loads(self.rfile.read(length) or b"{}")
+        except json.JSONDecodeError:
+            self._send(400, {"error": "invalid_json", "message": "Request body must be valid JSON."})
+            return
 
         required = {"approver_id", "reason", "pack_id", "expires_at"}
         missing = sorted(required - set(body))
