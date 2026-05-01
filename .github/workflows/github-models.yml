@@ -1,0 +1,73 @@
+name: GitHub Models
+
+on:
+  pull_request:
+    paths:
+      - "**/*.prompt.yml"
+      - "**/*.prompt.yaml"
+      - "scripts/validate_prompts.py"
+      - "requirements-github-models.txt"
+      - ".github/workflows/github-models.yml"
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "Prompt to send to the Asterocrypta GitHub Models assistant"
+        required: true
+        default: "Explain Asterocrypta in one safe, practical paragraph."
+      model:
+        description: "GitHub Models model identifier"
+        required: true
+        default: "openai/gpt-4.1"
+
+permissions:
+  contents: read
+  models: read
+
+jobs:
+  validate-prompts:
+    name: Validate prompt files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validation dependencies
+        run: python -m pip install --upgrade pip PyYAML
+
+      - name: Validate prompt YAML
+        run: python scripts/validate_prompts.py
+
+  smoke-test-model:
+    name: Manual model smoke test
+    if: github.event_name == 'workflow_dispatch'
+    needs: validate-prompts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install GitHub Models dependencies
+        run: python -m pip install --upgrade pip -r requirements-github-models.txt
+
+      - name: Run GitHub Models example
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_MODELS_MODEL: ${{ inputs.model }}
+        run: |
+          python examples/github_models_chat.py "${{ inputs.prompt }}" | tee github-models-output.txt
+
+      - name: Upload model output artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: github-models-output
+          path: github-models-output.txt
