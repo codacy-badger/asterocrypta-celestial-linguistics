@@ -154,10 +154,16 @@ class AgentSpecCrypto:
     def _load_or_generate_key(self) -> ed25519.Ed25519PrivateKey:
         if self.private_key_path.exists():
             password = self.key_passphrase.encode("utf-8") if self.key_passphrase else None
-            return serialization.load_pem_private_key(
+            loaded_key = serialization.load_pem_private_key(
                 self.private_key_path.read_bytes(),
                 password=password,
             )
+            if not isinstance(loaded_key, ed25519.Ed25519PrivateKey):
+                raise ValueError(
+                    f"Expected Ed25519 private key in {self.private_key_path}, "
+                    f"but found {type(loaded_key).__name__}."
+                )
+            return loaded_key
 
         private_key = ed25519.Ed25519PrivateKey.generate()
         encryption = (
