@@ -1,67 +1,9 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
+# Dependabot configuration
+# See:
 # https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 
 version: 2
-updates:
-  - package-ecosystem: "" # See documentation for possible values
-    directory: "/" # Location of package manifests
-    schedule:
-      interval: "weekly"
-    mitigate-copyfail-cve-2026-31431.sh 
-#!/usr/bin/env bash
-#
-# This script mitigates the Linux kernel "Copy Fail" vulnerability
-# (CVE‑2026‑31431) by disabling the vulnerable algif_aead module and
-# optionally updating the running kernel.  The bug allows a local user
-# to corrupt the in‑memory page cache and overwrite any setuid binary,
-# leading to trivial root escalation.  Disabling the vulnerable module
-# blocks the attack vector until a fixed kernel is installed.  The
-# script also provides convenience options to update the kernel on
-# common distributions and to audit the current mitigation status.
-
-set -euo pipefail
-
-SCRIPT_NAME=$(basename "$0")
-
-usage() {
-    cat <<EOF
-Usage: $SCRIPT_NAME [--update-kernel] [--audit] [--reboot]
-
-Mitigate CVE‑2026‑31431 ("Copy Fail").  Without options, the script
-blocks and unloads the vulnerable algif_aead module.  Use --audit to
-inspect the current status, --update-kernel to attempt a kernel
-update on supported distributions and optionally --reboot to reboot
-after updating.  The script must be run with root privileges.
-
-Options:
-  --update-kernel   Attempt to update the kernel using the system's
-                    package manager.  Supported managers: apt,
-                    dnf/yum, zypper and pacman.  If the package
-                    manager isn't recognised, no action is taken.
-  --audit           Display whether algif_aead is blocked and loaded,
-                    and list any processes using the AF_ALG interface.
-  --reboot          Reboot the machine after updating the kernel.
-  -h, --help        Show this help message and exit.
-EOF
-}
-
-# Emit messages consistently.
-info() { printf '\033[1;32m[INFO] %s\033[0m\n' "$*"; }
-warn() { printf '\033[1;33m[WARN] %s\033[0m\n' "$*"; }
-error() { printf '\033[1;31m[ERROR] %s\033[0m\n' "$*"; }
-
-# Require root.
-if [[ $(id -u) -ne 0 ]]; then
-    error "This script must be run as root.  Use sudo." >&2
-    exit 1
-fi
-
-update_kernel=false
-audit=false
-reboot_after=false
-
+updates: []
 # Parse arguments.
 while [[ $# -gt 0 ]]; do
     case "$1" in

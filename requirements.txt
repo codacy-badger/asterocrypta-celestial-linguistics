@@ -1,0 +1,15 @@
+# Asterocrypta Celestial Linguistics — Python dependencies
+
+# ── Firecrawl (file parsing, web scraping, and search) ──────────────────────
+# REST client used by examples/firecrawl_parse.py and CI workflow
+requests>=2.32.0
+
+# ── Cryptography and policy-pack tooling ────────────────────────────────────
+# Used by secure_policy_pack.py (Ed25519 signing, AES-GCM encryption)
+cryptography>=42.0.0
+
+# ── Local database / Evidence Mesh ──────────────────────────────────────────
+# Standard library sqlite3 is used directly; no extra package needed.
+
+# ── Prompt / config validation ──────────────────────────────────────────────
+PyYAML>=6.0.1

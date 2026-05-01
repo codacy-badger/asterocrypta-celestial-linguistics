@@ -54,27 +54,27 @@ DISALLOWED_POLICY_ACTIONS = {
 }
 
 
-class Asterocrypta Celestial LinguisticsError(Exception):
+class AsterocryptaCelestialLinguisticsError(Exception):
     """Base exception."""
 
 
-class PolicyValidationError(Asterocrypta Celestial LinguisticsError):
+class PolicyValidationError(AsterocryptaCelestialLinguisticsError):
     """Policy failed semantic validation."""
 
 
-class TrustError(Asterocrypta Celestial LinguisticsError):
+class TrustError(AsterocryptaCelestialLinguisticsError):
     """Public key is not trusted."""
 
 
-class ReplayError(Asterocrypta Celestial LinguisticsError):
+class ReplayError(AsterocryptaCelestialLinguisticsError):
     """Pack was already processed."""
 
 
-class ExpiredPackError(Asterocrypta Celestial LinguisticsError):
+class ExpiredPackError(AsterocryptaCelestialLinguisticsError):
     """Pack is expired or from the future."""
 
 
-class IntegrityError(Asterocrypta Celestial LinguisticsError):
+class IntegrityError(AsterocryptaCelestialLinguisticsError):
     """Hash, signature, or decrypt validation failed."""
 
 
@@ -154,10 +154,16 @@ class AgentSpecCrypto:
     def _load_or_generate_key(self) -> ed25519.Ed25519PrivateKey:
         if self.private_key_path.exists():
             password = self.key_passphrase.encode("utf-8") if self.key_passphrase else None
-            return serialization.load_pem_private_key(
+            loaded_key = serialization.load_pem_private_key(
                 self.private_key_path.read_bytes(),
                 password=password,
             )
+            if not isinstance(loaded_key, ed25519.Ed25519PrivateKey):
+                raise ValueError(
+                    f"Expected Ed25519 private key in {self.private_key_path}, "
+                    f"but found {type(loaded_key).__name__}."
+                )
+            return loaded_key
 
         private_key = ed25519.Ed25519PrivateKey.generate()
         encryption = (
@@ -172,6 +178,7 @@ class AgentSpecCrypto:
                 encryption_algorithm=encryption,
             )
         )
+        os.chmod(self.private_key_path, 0o600)
         return private_key
 
     def public_key_b64(self) -> str:

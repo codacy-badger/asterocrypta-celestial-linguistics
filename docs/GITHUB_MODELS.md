@@ -52,6 +52,12 @@ export GITHUB_TOKEN="YOUR_GITHUB_TOKEN_WITH_MODELS_READ_ACCESS"
 python examples/github_models_chat.py "Explain Asterocrypta in one practical paragraph."
 ```
 
+To switch models:
+
+```bash
+GITHUB_MODELS_MODEL="openai/gpt-4.1" python examples/github_models_chat.py "Summarize the project."
+```
+
 ## Run in GitHub Actions
 
 Use **Actions → GitHub Models → Run workflow**.
