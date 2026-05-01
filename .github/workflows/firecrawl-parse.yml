@@ -1,0 +1,59 @@
+name: Firecrawl File Parser
+
+on:
+  workflow_dispatch:
+    inputs:
+      file_path:
+        description: "Repository-relative path to the file to parse (e.g. assets/effects/demo.html)"
+        required: true
+        default: "assets/effects/demo.html"
+      formats:
+        description: "Comma-separated output formats: markdown, summary, html, rawHtml, links"
+        required: false
+        default: "markdown"
+      only_main_content:
+        description: "Strip headers/navs/footers (true/false)"
+        required: false
+        default: "true"
+
+permissions:
+  contents: read
+
+jobs:
+  parse-file:
+    name: Parse file with Firecrawl
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip requests
+
+      - name: Parse file
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          formats=$(echo "${{ inputs.formats }}" | tr ',' ' ')
+          only_main="${{ inputs.only_main_content }}"
+          flag=""
+          if [ "$only_main" = "false" ]; then
+            flag="--include-boilerplate"
+          fi
+          # shellcheck disable=SC2086
+          python examples/firecrawl_parse.py \
+            "${{ inputs.file_path }}" \
+            --format $formats \
+            $flag \
+            --output firecrawl-output.md
+
+      - name: Upload parsed output
+        uses: actions/upload-artifact@v4
+        with:
+          name: firecrawl-parsed-output
+          path: firecrawl-output.md

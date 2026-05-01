@@ -1,3 +1,7 @@
+name: W&B Weave Playground Guide
+description: >
+  Step-by-step beginner guide for using Weights & Biases Weave Playground
+  to test, improve, and compare AI prompts.
 messages:
   - role: system
     content: >-
