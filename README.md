@@ -64,6 +64,28 @@ pip install -r requirements.txt
 python run_all.py --passphrase "change-this-long-passphrase" --reset
 ```
 
+## Firecrawl
+
+This repo includes a ready-to-use `SKILL.md` for Firecrawl (web search/scrape/interact).
+
+- **Skill file**: `SKILL.md`
+- **Install**: `npx -y firecrawl-cli@latest init --all --browser`
+- **MCP config** (example):
+
+```json
+{
+  "mcpServers": {
+    "firecrawl-mcp": {
+      "command": "npx",
+      "args": ["-y", "firecrawl-mcp"],
+      "env": {
+        "FIRECRAWL_API_KEY": "fc-YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
 ## Visual demo
 
 Open this file in a browser:
@@ -129,4 +151,3 @@ For detailed setup instructions and usage examples, refer to the documentation i
 
 MIT License - See [LICENSE](LICENSE) for details.
 <img width="1122" height="1402" alt="image" src="https://github.com/user-attachments/assets/38294463-f498-48c7-8e05-ec847679b41a" />
-
