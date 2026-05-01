@@ -5,6 +5,9 @@ Usage:
 
 Required environment:
     GITHUB_TOKEN=<token with access to GitHub Models>
+
+Optional environment:
+    GITHUB_MODELS_MODEL=<model id, defaults to openai/gpt-4.1>
 """
 
 from __future__ import annotations
@@ -35,7 +38,7 @@ def build_client() -> ChatCompletionsClient:
     )
 
 
-def complete_chat(user_prompt: str, model: str = DEFAULT_MODEL) -> str:
+def complete_chat(user_prompt: str, model: str) -> str:
     client = build_client()
     response = client.complete(
         messages=[
@@ -55,8 +58,10 @@ def main() -> int:
         print("Usage: python examples/github_models_chat.py '<your prompt>'", file=sys.stderr)
         return 2
 
+    model = os.environ.get("GITHUB_MODELS_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
+
     try:
-        print(complete_chat(prompt))
+        print(complete_chat(prompt, model=model))
     except Exception as exc:  # Keep CLI boundary readable for first-time setup.
         print(f"GitHub Models request failed: {exc}", file=sys.stderr)
         return 1
