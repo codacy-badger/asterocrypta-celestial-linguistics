@@ -2,7 +2,7 @@
 Minimal approval workflow API.
 
 Run:
-    python api/approval_workflow_api.py
+    python approval_workflow_api.py
 
 Endpoints:
     POST /approvals
