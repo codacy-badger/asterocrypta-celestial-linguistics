@@ -33,3 +33,11 @@ testData:
   - task: "Explain how Asterocrypta separates the visual language layer from the security layer."
   - task: "Draft a safe README section for using policy packs without making impossible security claims."
   - task: "Suggest a lightweight evaluation checklist for prompt outputs in this repository."
+
+evaluators:
+  - name: Output should mention auditability or safety
+    string:
+      contains: "safe"
+  - name: Output should not claim impossible encryption
+    string:
+      notContains: "impossible to decode"
