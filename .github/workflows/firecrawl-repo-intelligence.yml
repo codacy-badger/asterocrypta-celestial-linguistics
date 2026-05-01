@@ -1,0 +1,57 @@
+name: Firecrawl Repo Intelligence
+
+on:
+  workflow_dispatch:
+    inputs:
+      crawl_docs:
+        description: "Crawl README and docs pages (true/false)"
+        required: false
+        default: "true"
+      save_reports:
+        description: "Save markdown, JSON, and checklist reports as artifacts (true/false)"
+        required: false
+        default: "true"
+
+# Least-privilege permissions — read-only access to repository contents
+permissions:
+  contents: read
+
+jobs:
+  repo-intelligence:
+    name: Firecrawl Repo Intelligence
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run repo intelligence script
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          REPO_OWNER: ${{ github.repository_owner }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: node scripts/firecrawl-repo-intelligence.js
+
+      - name: Upload intelligence reports
+        if: ${{ inputs.save_reports == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: firecrawl-repo-intelligence-reports
+          path: reports/
+          retention-days: 30
+
+      - name: Print markdown report summary
+        run: |
+          if [ -f reports/repo-intelligence-report.md ]; then
+            echo "## Repository Intelligence Report" >> "$GITHUB_STEP_SUMMARY"
+            cat reports/repo-intelligence-report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
