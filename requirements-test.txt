@@ -1,0 +1,2 @@
+# Test dependencies for asterocrypta-celestial-linguistics
+pytest>=8.0.0
