@@ -1,0 +1,23 @@
+{
+	"name": "Asterocrypta Celestial Linguistics",
+	"image": "mcr.microsoft.com/devcontainers/python:3.12",
+	"features": {
+		"ghcr.io/devcontainers/features/node": {},
+		"ghcr.io/devcontainers/features/docker-in-docker": {}
+	},
+	"forwardPorts": [8000, 8200, 8787],
+	"portsAttributes": {
+		"8000": {
+			"label": "Signer API",
+			"onAutoForward": "notify"
+		},
+		"8200": {
+			"label": "Vault Dev Server",
+			"onAutoForward": "notify"
+		},
+		"8787": {
+			"label": "Approval Workflow API",
+			"onAutoForward": "notify"
+		}
+	}
+}
