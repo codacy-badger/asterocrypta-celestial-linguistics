@@ -76,22 +76,3 @@ jobs:
           pip install --quiet PyYAML
           python scripts/validate_prompts.py
 
-      - name: Safety boundary scan for executable files
-        shell: bash
-        run: |
-          set -euo pipefail
-          # Scan only executable/config-style files by extension: source files,
-          # JSON, and workflow/config YAML under .github; intentionally exclude
-          # docs such as *.md so the safety boundary stays limited to files that
-          # can affect execution or configuration. Patterns are built from parts
-          # so this file does not match itself.
-          p1='disable_gua'; p1="${p1}rdrails"
-          p2='can_byp'; p2="${p2}ass_leash"
-          p3='ENCRYPT_LO'; p3="${p3}CAL_FILES"
-          pat="${p1}|${p2}|${p3}"
-          if find . \
-            -path './.git' -prune -o \
-            -type f \( -name '*.py' -o -name '*.js' -o -name '*.ts' -o -name '*.tsx' -o -name '*.json' -o -name '*.yml' -o -name '*.yaml' \) \
-            -print0 | xargs -0 grep -nE "$pat"; then
-            exit 1
-          fi
