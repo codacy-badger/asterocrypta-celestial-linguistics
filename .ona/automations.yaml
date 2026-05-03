@@ -1,0 +1,28 @@
+tasks:
+  installPythonDeps:
+    name: Install Python dependencies
+    description: Create a virtual environment and install core Python dependencies.
+    command: |
+      python -m venv .venv
+      source .venv/bin/activate
+      pip install --upgrade pip
+      pip install -r requirements.txt
+      pip install -r requirements-github-models.txt
+    triggeredBy:
+      - postDevcontainerStart
+
+  installNodeDeps:
+    name: Install Node dependencies
+    description: Install Node.js dependencies for Firecrawl MCP scripts.
+    command: |
+      npm install
+    triggeredBy:
+      - postDevcontainerStart
+
+services:
+  approvalApi:
+    name: Approval Workflow API
+    description: Minimal HTTP API for human approval records (POST/GET /approvals on port 8787).
+    commands:
+      start: python approval_workflow_api.py
+      ready: curl -sf http://localhost:8787/approvals
