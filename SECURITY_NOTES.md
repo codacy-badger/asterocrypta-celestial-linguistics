@@ -19,7 +19,7 @@ The `validate_policy_spec` function enforces an explicit allow-list of policy ac
 
 ## CVE-2026-31431 (Copy Fail)
 
-A mitigation runbook for CVE-2026-31431 is available at `docs/security/CVE-2026-31431-COPYFAIL.md`. The mitigation script is at `scripts/security/mitigate-copyfail.sh`.
+A mitigation runbook for CVE-2026-31431 is available at `docs/security/CVE-2026-31431-COPYFAIL.md`. The mitigation script is at `scripts/security/mitigate-copyfail-cve-2026-31431.sh`.
 
 ## Secrets
 
