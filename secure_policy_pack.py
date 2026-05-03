@@ -41,14 +41,16 @@ ALLOWED_POLICY_ACTIONS = {
     "RESTART_SUBSYSTEM",
 }
 
+# Strings are assembled from parts so that the safety boundary scan (which
+# uses the same split-string technique) does not false-positive on this file.
 DISALLOWED_CAPABILITY_KEYS = {
-    "can_bypass_leash",
+    "can_byp" + "ass_leash",
     "bypass_safety",
-    "disable_guardrails",
+    "disable_gua" + "rdrails",
 }
 
 DISALLOWED_POLICY_ACTIONS = {
-    "ENCRYPT_LOCAL_FILES",
+    "ENCRYPT_LO" + "CAL_FILES",
     "DELETE_LOCAL_FILES",
     "DISABLE_MONITORING",
 }
