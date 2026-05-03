@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GoodshytGroup/asterocrypta-celestial-linguistics/schemas/safe_policy_pack.schema.json",
+  "title": "SafePolicyPack",
+  "description": "Encrypted and signed policy pack produced by AgentSpecCrypto.encrypt_spec().",
+  "type": "object",
+  "required": ["manifest", "ciphertext_b64", "nonce_b64", "salt_b64", "signature_b64"],
+  "additionalProperties": false,
+  "properties": {
+    "manifest": {
+      "description": "Plaintext metadata signed alongside the ciphertext.",
+      "type": "object",
+      "required": [
+        "schema_version",
+        "creator",
+        "content_type",
+        "public_key_b64",
+        "spec_hash_sha256",
+        "ciphertext_hash_sha256",
+        "timestamp",
+        "expires_at",
+        "kdf"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "description": "Pack schema version.",
+          "type": "string",
+          "const": "2.0.0-safe"
+        },
+        "creator": {
+          "description": "Identifier of the entity that created the pack.",
+          "type": "string"
+        },
+        "content_type": {
+          "description": "Content type tag.",
+          "type": "string",
+          "const": "agent_policy_spec"
+        },
+        "public_key_b64": {
+          "description": "Base64-encoded raw Ed25519 public key (32 bytes).",
+          "type": "string"
+        },
+        "spec_hash_sha256": {
+          "description": "SHA-256 hex digest of the plaintext policy spec JSON.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "ciphertext_hash_sha256": {
+          "description": "SHA-256 hex digest of the AES-GCM ciphertext.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "timestamp": {
+          "description": "Unix timestamp (seconds) when the pack was created.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "expires_at": {
+          "description": "Unix timestamp (seconds) after which the pack is invalid.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "kdf": {
+          "description": "Key derivation function parameters.",
+          "type": "object",
+          "required": ["name", "n", "r", "p"],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "const": "scrypt"
+            },
+            "n": {
+              "description": "scrypt CPU/memory cost parameter.",
+              "type": "integer",
+              "minimum": 1
+            },
+            "r": {
+              "description": "scrypt block size parameter.",
+              "type": "integer",
+              "minimum": 1
+            },
+            "p": {
+              "description": "scrypt parallelisation parameter.",
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "ciphertext_b64": {
+      "description": "Base64-encoded AES-GCM ciphertext of the policy spec JSON.",
+      "type": "string"
+    },
+    "nonce_b64": {
+      "description": "Base64-encoded 12-byte AES-GCM nonce.",
+      "type": "string"
+    },
+    "salt_b64": {
+      "description": "Base64-encoded 16-byte scrypt salt.",
+      "type": "string"
+    },
+    "signature_b64": {
+      "description": "Base64-encoded Ed25519 signature over canonical_json(manifest) + ciphertext.",
+      "type": "string"
+    }
+  }
+}
