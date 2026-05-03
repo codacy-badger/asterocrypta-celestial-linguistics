@@ -329,3 +329,105 @@ class AgentPackVerifier:
         spec = json.loads(plaintext.decode("utf-8"))
         validate_policy_spec(spec)
         return spec
+
+
+# ---------------------------------------------------------------------------
+# CLI demo
+# ---------------------------------------------------------------------------
+
+def _build_arg_parser() -> "argparse.ArgumentParser":
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        prog="secure_policy_pack",
+        description="Demonstrate the Asterocrypta secure policy-pack: sign, encrypt, verify, and decrypt.",
+    )
+    parser.add_argument(
+        "--passphrase",
+        required=True,
+        help="Passphrase used for AES-GCM key derivation (scrypt).",
+    )
+    parser.add_argument(
+        "--key-path",
+        default=".keys/demo_signing_key.pem",
+        metavar="PATH",
+        help="Path to the Ed25519 private key PEM (generated if absent). Default: .keys/demo_signing_key.pem",
+    )
+    parser.add_argument(
+        "--ttl",
+        type=int,
+        default=3600,
+        metavar="SECONDS",
+        help="Pack TTL in seconds (default: 3600).",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        metavar="FILE",
+        help="Write the encrypted pack JSON to FILE instead of stdout.",
+    )
+    return parser
+
+
+def main(argv: "list[str] | None" = None) -> int:
+    import argparse
+
+    parser = _build_arg_parser()
+    args = parser.parse_args(argv)
+
+    demo_spec: dict[str, Any] = {
+        "creator": "demo",
+        "capabilities": {
+            "can_read_logs": True,
+            "can_write_reports": True,
+        },
+        "policy_logic": {
+            "anomaly_detected": "LOG_AND_ALERT",
+            "critical_failure": "REQUEST_HUMAN_REVIEW",
+            "node_compromise": "QUARANTINE_NODE",
+        },
+    }
+
+    print("=== Asterocrypta Secure Policy Pack Demo ===\n")
+
+    # 1. Encrypt
+    crypto = AgentSpecCrypto(args.key_path)
+    print(f"Public key (b64): {crypto.public_key_b64()}")
+    print(f"Signing key:      {args.key_path}\n")
+
+    pack = crypto.encrypt_spec(demo_spec, passphrase=args.passphrase, ttl_seconds=args.ttl)
+    pack_dict = pack.to_dict()
+
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(pack_dict, indent=2), encoding="utf-8")
+        print(f"Encrypted pack written to: {args.output}")
+    else:
+        print("Encrypted pack (JSON):")
+        print(json.dumps(pack_dict, indent=2))
+
+    print("\n--- Verifying pack ---\n")
+
+    # 2. Verify + decrypt (dev mode: empty trusted-key registry accepts all keys)
+    trusted = TrustedKeyRegistry()
+    replay = ReplayCache(".keys/demo_replay_cache.json")
+    verifier = AgentPackVerifier(
+        passphrase=args.passphrase,
+        trusted_keys=trusted,
+        replay_cache=replay,
+    )
+
+    try:
+        recovered = verifier.verify_and_decrypt(pack)
+        print("Signature and integrity: OK")
+        print("Decrypted spec:")
+        print(json.dumps(recovered, indent=2))
+        return 0
+    except AsterocryptaCelestialLinguisticsError as exc:
+        print(f"Verification failed: {exc}", file=__import__("sys").stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
