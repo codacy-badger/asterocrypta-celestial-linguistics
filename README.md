@@ -7,7 +7,6 @@
 7:   <img alt="design" src="https://img.shields.io/badge/design-celestial%20linguistics-8B5CF6?style=for-the-badge">
 8:   <img alt="security" src="https://img.shields.io/badge/security-auditable%20policy%20packs-FDE68A?style=for-the-badge">
 9: </p>
-10: 
 11: # Asterocrypta Celestial Linguistics
 12: 
 13: [![Codacy Badge](https://api.codacy.com/project/badge/Grade/f0ddd453b6654c2f9d187e3a6e9c9348)](https://app.codacy.com/gh/GoodshytGroup/asterocrypta-celestial-linguistics?utm_source=github.com&utm_medium=referral&utm_content=GoodshytGroup/asterocrypta-celestial-linguistics&utm_campaign=Badge_Grade)
