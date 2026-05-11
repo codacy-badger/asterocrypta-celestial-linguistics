@@ -77,7 +77,123 @@ A curated set of recommendations for working with the Asterocrypta Celestial Lin
 
 ---
 
-## 5. Further Reading
+## 5. Scoring Rules
+
+A repository or contribution is graded against the recommendations above on a **0 – 100 compliance score** using fixed area weights and per-recommendation rules. The score is informational — it is intended to surface drift, not to gate merges by itself.
+
+### 5.1 Area weights
+
+| Area | Weight | Source section |
+|------|--------|----------------|
+| Celestial Conlang Design | **20** | §1 |
+| Branded Visual Effects | **15** | §2 |
+| Auditable Policy-Pack Tooling | **40** | §3 |
+| General Project Hygiene | **25** | §4 |
+| **Total** | **100** | |
+
+Policy-pack tooling is weighted highest because it is the security-critical surface of the project; visual effects is weighted lowest because it is presentation-only and reversible.
+
+### 5.2 Per-recommendation grading
+
+Each bulleted recommendation in §1 – §4 is scored on a 3-point scale:
+
+| Grade | Meaning | Numeric value |
+|-------|---------|---------------|
+| **Pass** | Recommendation is followed and verifiable in the repo | `1.0` |
+| **Partial** | Followed in some files / branches but not consistently, or undocumented | `0.5` |
+| **Fail** | Not followed, or evidence of the opposite practice | `0.0` |
+| **N/A** | Recommendation does not apply to this contribution | excluded from denominator |
+
+Per-area score:
+
+```
+area_score = (sum of grades for applicable recommendations / count of applicable recommendations) * area_weight
+```
+
+Total compliance score:
+
+```
+compliance_score = sum(area_score for each area)   # max 100
+```
+
+### 5.3 Verification rules
+
+Each recommendation has an objective check that can be evaluated by either CI or human review. The check is whatever is most directly observable in the repo:
+
+| Source | Check type | Example rule |
+|--------|------------|--------------|
+| **File exists** | `test -f path/to/file` | "Publish a `CONTRIBUTING.md`" → `test -f CONTRIBUTING.md` |
+| **Schema match** | `jsonschema --instance F --schema S` | "Reject packs without TTL" → schema requires `expires_at` |
+| **Pattern present** | `grep -q PATTERN file` | "Hash-chain your audit log" → `grep -q '"prev_hash"' evidence_mesh/*.py` |
+| **Pattern absent** | `! grep -RE PATTERN .` | "Forbidden capabilities" → CI safety-boundary scan (`.github/workflows/repo-health.yml`) |
+| **Config equals** | YAML/JSON key equality | "Use scrypt with production-grade parameters" → `scrypt.N >= 131072` |
+| **Tool version pinned** | exact-version regex in `requirements.txt` | "Pin dependency versions" → `^[a-zA-Z0-9_-]+==[0-9]` |
+| **Tool installed** | binary on `PATH` or workflow uses action | "Use Dependabot" → `.github/dependabot.yml` exists and validates |
+| **Manual review** | reviewer attestation in PR description | "Document epoch-dependency" → reviewer confirms doc header |
+
+Every rule SHOULD prefer an automated check (the first six rows). Manual-review rules MUST cite the reviewer who attested to the grade in a PR comment so the score remains auditable.
+
+### 5.4 Bands
+
+The numeric score maps to four reporting bands:
+
+| Band | Score range | Action |
+|------|-------------|--------|
+| **Green** | 90 – 100 | No action required |
+| **Amber** | 70 – 89 | Open a follow-up issue per failing recommendation |
+| **Red** | 50 – 69 | Block release / tag; require remediation plan |
+| **Black** | 0 – 49 | Halt and escalate to maintainers; treat as an audit finding |
+
+### 5.5 Worked example
+
+Suppose a contribution touches policy-pack code only (§3 applies; §1, §2, §4 marked N/A):
+
+| Recommendation | Grade | Value |
+|----------------|-------|-------|
+| Reject packs without TTL | Pass | 1.0 |
+| Maintain a trusted-key registry | Partial | 0.5 |
+| Deduplicate by ciphertext hash | Pass | 1.0 |
+| Require human approval for sensitive capabilities | Pass | 1.0 |
+| Use scrypt with production-grade parameters | Fail | 0.0 |
+| Hash-chain your audit log | Pass | 1.0 |
+| Automate schema validation in CI | Pass | 1.0 |
+
+`area_score = (1.0 + 0.5 + 1.0 + 1.0 + 0.0 + 1.0 + 1.0) / 7 * 40 = 5.5 / 7 * 40 ≈ 31.4`
+
+Because §1, §2, and §4 are N/A for this contribution, the denominator is just the §3 weight (40), so the normalised compliance score for this contribution is `31.4 / 40 * 100 ≈ 78.6` → **Amber**, with the failing `scrypt parameters` rule logged as a follow-up.
+
+### 5.6 Reporting format
+
+Recommendation-compliance reports SHOULD be emitted as a JSON document so CI and Evidence Mesh can ingest them uniformly:
+
+```json
+{
+  "report_id": "rec-<sha256-of-pr-head>",
+  "pr": "GoodshytGroup/asterocrypta-celestial-linguistics#123",
+  "score": 78.6,
+  "band": "amber",
+  "areas": [
+    {
+      "name": "auditable-policy-pack-tooling",
+      "weight": 40,
+      "score": 31.4,
+      "grades": [
+        {"id": "ttl-required", "grade": "pass", "evidence": "schemas/safe_policy_pack.schema.json:expires_at"},
+        {"id": "scrypt-params", "grade": "fail", "evidence": "phaseform/crypto.py:42 N=16384"}
+      ]
+    }
+  ],
+  "attestations": [
+    {"recommendation": "document-epoch-dependency", "reviewer": "@GoodshytGroup", "comment_url": "..."}
+  ]
+}
+```
+
+The schema for this report lives at `schemas/recommendation_compliance.schema.json` (to be added in a follow-up).
+
+---
+
+## 6. Further Reading
 
 - [Unicode CSUR — ConScript Unicode Registry](http://www.evertype.com/standards/csur/) — for assigning private-use code points to custom glyphs.
 - [Omniglot Constructed Scripts](https://www.omniglot.com/conscripts/) — reference gallery of invented writing systems.
