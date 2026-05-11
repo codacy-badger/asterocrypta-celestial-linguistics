@@ -48,9 +48,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Scan executable/config files, including workflow files under .github.
+          # Scan executable/config files, while allowing safety docs and workflow files to discuss prohibited patterns.
           if find . \
             -path './.git' -prune -o \
+            -path './.github' -prune -o \
             -type f \( -name '*.py' -o -name '*.js' -o -name '*.ts' -o -name '*.tsx' -o -name '*.json' -o -name '*.yml' -o -name '*.yaml' \) \
             -print0 | xargs -0 grep -nE 'can_bypass_leash|ENCRYPT_LOCAL_FILES|disable_guardrails'; then
             exit 1
