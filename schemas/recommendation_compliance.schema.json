@@ -66,20 +66,27 @@
         },
         "weight": {
           "type": "integer",
-          "description": "Static area weight per §5.1.",
+          "description": "Static area weight per §5.1. The name → weight mapping is enforced by the oneOf below.",
           "enum": [15, 20, 25, 40]
         },
         "score": {
           "type": "number",
-          "description": "Area score on the area's own weight scale (i.e., score ≤ weight).",
-          "minimum": 0
+          "description": "Area score on the area's own weight scale (i.e., score ≤ weight). The score ≤ weight invariant is not directly expressible in JSON Schema and is enforced at the application layer.",
+          "minimum": 0,
+          "maximum": 40
         },
         "grades": {
           "type": "array",
           "minItems": 1,
           "items": {"$ref": "#/$defs/grade"}
         }
-      }
+      },
+      "oneOf": [
+        {"properties": {"name": {"const": "celestial-conlang-design"},      "weight": {"const": 20}, "score": {"maximum": 20}}},
+        {"properties": {"name": {"const": "branded-visual-effects"},        "weight": {"const": 15}, "score": {"maximum": 15}}},
+        {"properties": {"name": {"const": "auditable-policy-pack-tooling"}, "weight": {"const": 40}, "score": {"maximum": 40}}},
+        {"properties": {"name": {"const": "general-project-hygiene"},       "weight": {"const": 25}, "score": {"maximum": 25}}}
+      ]
     },
     "grade": {
       "type": "object",

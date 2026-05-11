@@ -170,7 +170,7 @@ Applying the normalised total formula from §5.2 with §1, §2, §4 marked N/A s
 
 ### 5.6 Reporting format
 
-Recommendation-compliance reports SHOULD be emitted as a JSON document so CI and Evidence Mesh can ingest them uniformly:
+Recommendation-compliance reports SHOULD be emitted as a JSON document so CI and Evidence Mesh can ingest them uniformly. The example below is illustrative — the angle-bracket placeholders (`<sha256-of-pr-head>`, `...`) are template stand-ins and would not pass schema validation as written; substitute real values when emitting an actual report:
 
 ```json
 {
