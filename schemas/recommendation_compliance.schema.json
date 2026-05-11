@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://goodshytgroup.github.io/asterocrypta-celestial-linguistics/schemas/recommendation_compliance.schema.json",
+  "title": "Recommendation Compliance Report",
+  "description": "Machine-enforceable contract for the JSON document emitted by §5.6 of docs/RECOMMENDATIONS.md. CI tooling and the Evidence Mesh consume reports that conform to this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["report_id", "pr", "score", "band", "areas"],
+  "properties": {
+    "report_id": {
+      "type": "string",
+      "description": "Stable identifier for the report. Recommended form: 'rec-<sha256 of PR head commit>'.",
+      "pattern": "^rec-[a-f0-9]{8,64}$"
+    },
+    "pr": {
+      "type": "string",
+      "description": "PR reference in 'owner/repo#number' form.",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+#[1-9][0-9]*$"
+    },
+    "score": {
+      "type": "number",
+      "description": "Total compliance score normalised to 0 – 100 per §5.2.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "band": {
+      "type": "string",
+      "description": "Reporting band per §5.4. Must match the score boundaries (green ≥ 90; 70 ≤ amber < 90; 50 ≤ red < 70; black < 50).",
+      "enum": ["green", "amber", "red", "black"]
+    },
+    "areas": {
+      "type": "array",
+      "description": "Per-area breakdown. Areas that are entirely N/A for the contribution MAY be omitted.",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/area"}
+    },
+    "attestations": {
+      "type": "array",
+      "description": "Manual-review attestations cited for any recommendations graded via the 'Manual review' rule type in §5.3.",
+      "items": {"$ref": "#/$defs/attestation"}
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when the report was generated."
+    },
+    "tool_version": {
+      "type": "string",
+      "description": "Version identifier of the tool that produced the report."
+    }
+  },
+  "$defs": {
+    "area": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "weight", "score", "grades"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "enum": [
+            "celestial-conlang-design",
+            "branded-visual-effects",
+            "auditable-policy-pack-tooling",
+            "general-project-hygiene"
+          ]
+        },
+        "weight": {
+          "type": "integer",
+          "description": "Static area weight per §5.1. The name → weight mapping is enforced by the oneOf below.",
+          "enum": [15, 20, 25, 40]
+        },
+        "score": {
+          "type": "number",
+          "description": "Area score on the area's own weight scale (i.e., score ≤ weight). The score ≤ weight invariant is not directly expressible in JSON Schema and is enforced at the application layer.",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "grades": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/grade"}
+        }
+      },
+      "oneOf": [
+        {"properties": {"name": {"const": "celestial-conlang-design"},      "weight": {"const": 20}, "score": {"maximum": 20}}},
+        {"properties": {"name": {"const": "branded-visual-effects"},        "weight": {"const": 15}, "score": {"maximum": 15}}},
+        {"properties": {"name": {"const": "auditable-policy-pack-tooling"}, "weight": {"const": 40}, "score": {"maximum": 40}}},
+        {"properties": {"name": {"const": "general-project-hygiene"},       "weight": {"const": 25}, "score": {"maximum": 25}}}
+      ]
+    },
+    "grade": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "grade"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable kebab-case identifier for the recommendation (e.g. 'ttl-required').",
+          "pattern": "^[a-z0-9][a-z0-9-]*[a-z0-9]$"
+        },
+        "grade": {
+          "type": "string",
+          "enum": ["pass", "partial", "fail", "n/a"]
+        },
+        "evidence": {
+          "type": "string",
+          "description": "Pointer to the file/line/config that justifies the grade (e.g. 'phaseform/crypto.py:42 N=16384'). REQUIRED for non-N/A grades."
+        },
+        "rule_type": {
+          "type": "string",
+          "description": "Which check type from §5.3 was used to derive the grade.",
+          "enum": [
+            "file-exists",
+            "schema-match",
+            "pattern-present",
+            "pattern-absent",
+            "config-equals",
+            "tool-version-pinned",
+            "tool-installed",
+            "manual-review"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"grade": {"not": {"const": "n/a"}}}},
+          "then": {"required": ["evidence"]}
+        }
+      ]
+    },
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recommendation", "reviewer", "comment_url"],
+      "properties": {
+        "recommendation": {
+          "type": "string",
+          "description": "ID of the recommendation being attested (matches a `grades[].id`)."
+        },
+        "reviewer": {
+          "type": "string",
+          "description": "GitHub handle of the attesting reviewer (e.g. '@GoodshytGroup').",
+          "pattern": "^@[A-Za-z0-9][A-Za-z0-9-]*$"
+        },
+        "comment_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Permalink to the PR comment containing the attestation."
+        }
+      }
+    }
+  }
+}
