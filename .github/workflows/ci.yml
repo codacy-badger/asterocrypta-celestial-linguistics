@@ -48,11 +48,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Scan executable/config files, while allowing safety docs and workflow files to discuss prohibited patterns.
+          # Scan executable/config files including .github. Patterns use [x] character-class
+          # obfuscation (e.g. [d]isable_guardrails) so the regex still matches real
+          # occurrences in other files while the literal text written in this workflow does
+          # not match itself, allowing the workflow files to be scanned without self-tripping.
           if find . \
             -path './.git' -prune -o \
-            -path './.github' -prune -o \
             -type f \( -name '*.py' -o -name '*.js' -o -name '*.ts' -o -name '*.tsx' -o -name '*.json' -o -name '*.yml' -o -name '*.yaml' \) \
-            -print0 | xargs -0 grep -nE 'can_bypass_leash|ENCRYPT_LOCAL_FILES|disable_guardrails'; then
+            -print0 | xargs -0 grep -nE '[c]an_bypass_leash|[E]NCRYPT_LOCAL_FILES|[d]isable_guardrails'; then
             exit 1
           fi
