@@ -95,7 +95,7 @@ Policy-pack tooling is weighted highest because it is the security-critical surf
 
 ### 5.2 Per-recommendation grading
 
-Each bulleted recommendation in §1 – §4 is scored on a 3-point scale:
+Each bulleted recommendation in §1 – §4 is scored on three graded outcomes (Pass / Partial / Fail) plus a non-scoring **N/A** that excludes the recommendation from the denominator:
 
 | Grade | Meaning | Numeric value |
 |-------|---------|---------------|
@@ -104,17 +104,21 @@ Each bulleted recommendation in §1 – §4 is scored on a 3-point scale:
 | **Fail** | Not followed, or evidence of the opposite practice | `0.0` |
 | **N/A** | Recommendation does not apply to this contribution | excluded from denominator |
 
-Per-area score:
+Per-area score (still expressed on the area's own weight scale):
 
 ```
 area_score = (sum of grades for applicable recommendations / count of applicable recommendations) * area_weight
 ```
 
-Total compliance score:
+Total compliance score (normalised to 0 – 100 even when some areas are entirely N/A):
 
 ```
-compliance_score = sum(area_score for each area)   # max 100
+compliance_score = sum(area_score for each applicable area)
+                 / sum(weight       for each applicable area)
+                 * 100
 ```
+
+If every area is applicable, the second denominator is 100 and the formula reduces to `sum(area_score) / 100 * 100 = sum(area_score)`. If only a subset of areas applies (e.g., a policy-pack-only contribution), the formula renormalises so the score still spans the full 0 – 100 range used by the bands in §5.4.
 
 ### 5.3 Verification rules
 
@@ -135,14 +139,14 @@ Every rule SHOULD prefer an automated check (the first six rows). Manual-review 
 
 ### 5.4 Bands
 
-The numeric score maps to four reporting bands:
+The numeric score maps to four reporting bands. Boundaries use `≥` / `<` so non-integer scores fall unambiguously into exactly one band:
 
 | Band | Score range | Action |
 |------|-------------|--------|
-| **Green** | 90 – 100 | No action required |
-| **Amber** | 70 – 89 | Open a follow-up issue per failing recommendation |
-| **Red** | 50 – 69 | Block release / tag; require remediation plan |
-| **Black** | 0 – 49 | Halt and escalate to maintainers; treat as an audit finding |
+| **Green** | `score ≥ 90` | No action required |
+| **Amber** | `70 ≤ score < 90` | Open a follow-up issue per failing recommendation |
+| **Red** | `50 ≤ score < 70` | Block release / tag; require remediation plan |
+| **Black** | `score < 50` | Halt and escalate to maintainers; treat as an audit finding |
 
 ### 5.5 Worked example
 
@@ -160,7 +164,9 @@ Suppose a contribution touches policy-pack code only (§3 applies; §1, §2, §4
 
 `area_score = (1.0 + 0.5 + 1.0 + 1.0 + 0.0 + 1.0 + 1.0) / 7 * 40 = 5.5 / 7 * 40 ≈ 31.4`
 
-Because §1, §2, and §4 are N/A for this contribution, the denominator is just the §3 weight (40), so the normalised compliance score for this contribution is `31.4 / 40 * 100 ≈ 78.6` → **Amber**, with the failing `scrypt parameters` rule logged as a follow-up.
+Applying the normalised total formula from §5.2 with §1, §2, §4 marked N/A so only the §3 weight (40) contributes to both numerator and denominator:
+
+`compliance_score = 31.4 / 40 * 100 ≈ 78.6` → **Amber** (since `70 ≤ 78.6 < 90`), with the failing `scrypt parameters` rule logged as a follow-up.
 
 ### 5.6 Reporting format
 
@@ -189,7 +195,7 @@ Recommendation-compliance reports SHOULD be emitted as a JSON document so CI and
 }
 ```
 
-The schema for this report lives at `schemas/recommendation_compliance.schema.json` (to be added in a follow-up).
+The schema for this report lives at [`schemas/recommendation_compliance.schema.json`](../schemas/recommendation_compliance.schema.json) and is added in the same PR as this section so the report format has a machine-enforceable contract from day one.
 
 ---
 
